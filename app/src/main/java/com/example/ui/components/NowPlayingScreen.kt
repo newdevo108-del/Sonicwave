@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -29,26 +31,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.BluetoothAudio
-import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Forward5
-import androidx.compose.material.icons.rounded.Headset
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Replay5
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.Speaker
-import androidx.compose.material.icons.rounded.Usb
 import com.example.data.model.AudioOutputRoute
-import androidx.compose.material.icons.rounded.SlowMotionVideo
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -208,7 +195,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.testTag("np_queue_button")
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.QueueMusic,
+                        imageVector = AppIcons.AutoMirrored.Rounded.QueueMusic,
                         contentDescription = stringResource(R.string.cd_queue),
                         tint = TextPrimary
                     )
@@ -378,7 +365,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.testTag("np_eq_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Equalizer,
+                        imageVector = AppIcons.Rounded.Equalizer,
                         contentDescription = stringResource(R.string.cd_equalizer),
                         tint = if (effectsState.eqEnabled) EqGold else TextPrimary,
                         modifier = Modifier.size(26.dp)
@@ -399,7 +386,7 @@ fun NowPlayingScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.SlowMotionVideo,
+                            imageVector = AppIcons.Rounded.SlowMotionVideo,
                             contentDescription = stringResource(R.string.cd_speed_pitch),
                             tint = if (isSpeedModified) SpeedGreen else TextPrimary,
                             modifier = Modifier.size(18.dp)
@@ -412,10 +399,10 @@ fun NowPlayingScreen(
                 ) {
                     val outRoute = playerState.outputDetails.route
                     val outIcon = when (outRoute) {
-                        AudioOutputRoute.BLUETOOTH -> Icons.Rounded.BluetoothAudio
-                        AudioOutputRoute.WIRED_HEADSET -> Icons.Rounded.Headset
-                        AudioOutputRoute.USB_DAC -> Icons.Rounded.Usb
-                        AudioOutputRoute.SPEAKER -> Icons.Rounded.Speaker
+                        AudioOutputRoute.BLUETOOTH -> AppIcons.Rounded.BluetoothAudio
+                        AudioOutputRoute.WIRED_HEADSET -> AppIcons.Rounded.Headset
+                        AudioOutputRoute.USB_DAC -> AppIcons.Rounded.Usb
+                        AudioOutputRoute.SPEAKER -> AppIcons.Rounded.Speaker
                     }
                     Icon(
                         imageVector = outIcon,
@@ -490,7 +477,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.testTag("np_shuffle_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Shuffle,
+                        imageVector = AppIcons.Rounded.Shuffle,
                         contentDescription = stringResource(R.string.cd_shuffle),
                         tint = if (playerState.shuffleEnabled) EqGold else TextPrimary,
                         modifier = Modifier.size(22.dp)
@@ -501,7 +488,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.testTag("np_prev_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.SkipPrevious,
+                        imageVector = AppIcons.Rounded.SkipPrevious,
                         contentDescription = stringResource(R.string.cd_previous),
                         tint = TextPrimary,
                         modifier = Modifier.size(32.dp)
@@ -512,7 +499,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.testTag("np_rewind_5_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Replay5,
+                        imageVector = AppIcons.Rounded.Replay5,
                         contentDescription = "Rewind 5 seconds",
                         tint = TextPrimary,
                         modifier = Modifier.size(28.dp)
@@ -527,7 +514,7 @@ fun NowPlayingScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (playerState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        imageVector = if (playerState.isPlaying) AppIcons.Rounded.Pause else Icons.Rounded.PlayArrow,
                         contentDescription = stringResource(R.string.cd_play_pause),
                         tint = TextPrimary,
                         modifier = Modifier.size(48.dp)
@@ -538,7 +525,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.testTag("np_forward_5_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Forward5,
+                        imageVector = AppIcons.Rounded.Forward5,
                         contentDescription = "Forward 5 seconds",
                         tint = TextPrimary,
                         modifier = Modifier.size(28.dp)
@@ -549,7 +536,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.testTag("np_next_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.SkipNext,
+                        imageVector = AppIcons.Rounded.SkipNext,
                         contentDescription = stringResource(R.string.cd_next),
                         tint = TextPrimary,
                         modifier = Modifier.size(32.dp)
@@ -609,12 +596,12 @@ fun NowPlayingScreen(
                             }
                             if (idx > 0) {
                                 IconButton(onClick = { onMoveQueueItem(idx, idx - 1) }) {
-                                    Icon(Icons.Rounded.ArrowUpward, contentDescription = "Move up", tint = TextSecondary, modifier = Modifier.size(18.dp))
+                                    Icon(AppIcons.Rounded.ArrowUpward, contentDescription = "Move up", tint = TextSecondary, modifier = Modifier.size(18.dp))
                                 }
                             }
                             if (idx < playerState.queue.lastIndex) {
                                 IconButton(onClick = { onMoveQueueItem(idx, idx + 1) }) {
-                                    Icon(Icons.Rounded.ArrowDownward, contentDescription = "Move down", tint = TextSecondary, modifier = Modifier.size(18.dp))
+                                    Icon(AppIcons.Rounded.ArrowDownward, contentDescription = "Move down", tint = TextSecondary, modifier = Modifier.size(18.dp))
                                 }
                             }
                         }

@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,8 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -255,7 +255,7 @@ fun SpeedPitchDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.RestartAlt,
+                                imageVector = AppIcons.Rounded.RestartAlt,
                                 contentDescription = stringResource(R.string.cd_reset),
                                 tint = TextPrimary,
                                 modifier = Modifier.size(22.dp)
@@ -374,7 +374,7 @@ private fun AdvancedControlSection(
                     .clickable { onValueChange((value - step).coerceIn(range)) },
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.Remove, contentDescription = "Decrease $label", tint = TextPrimary)
+                Icon(AppIcons.Rounded.Remove, contentDescription = "Decrease $label", tint = TextPrimary)
             }
             Column(
                 modifier = Modifier.width(104.dp),

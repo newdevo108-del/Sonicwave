@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -23,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -105,7 +106,7 @@ fun SongArtwork(
             )
         } else {
             Icon(
-                imageVector = Icons.Rounded.MusicNote,
+                imageVector = AppIcons.Rounded.MusicNote,
                 contentDescription = contentDescription,
                 tint = EqGold.copy(alpha = 0.7f),
                 modifier = Modifier.fillMaxSize(0.45f)

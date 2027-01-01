@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,9 +21,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -79,7 +79,7 @@ fun PermissionRationaleScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.GraphicEq,
+                    imageVector = AppIcons.Rounded.GraphicEq,
                     contentDescription = null,
                     tint = EqGold,
                     modifier = Modifier.size(48.dp)
@@ -143,7 +143,7 @@ fun PermissionRationaleScreen(
                     .height(52.dp)
                     .testTag("perm_allow_button")
             ) {
-                Icon(Icons.Rounded.MusicNote, contentDescription = null, modifier = Modifier.size(20.dp))
+                Icon(AppIcons.Rounded.MusicNote, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(R.string.perm_allow),

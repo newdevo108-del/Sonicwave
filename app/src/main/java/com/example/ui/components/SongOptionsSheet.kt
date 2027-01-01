@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,22 +24,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.rounded.VolumeOff
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.outlined.AddBox
-import androidx.compose.material.icons.outlined.Alarm
-import androidx.compose.material.icons.outlined.Album
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.MicNone
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.MusicOff
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -194,18 +185,18 @@ fun SongOptionsBottomSheet(
                     .padding(horizontal = 12.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                SheetActionTile(Icons.Outlined.AddBox, stringResource(R.string.opt_add_to), Modifier.weight(1f)) {
+                SheetActionTile(AppIcons.Outlined.AddBox, stringResource(R.string.opt_add_to), Modifier.weight(1f)) {
                     showAddToDialog = true
                 }
                 SheetActionTile(Icons.Outlined.Person, stringResource(R.string.opt_artist), Modifier.weight(1f)) {
                     onViewArtist()
                     onDismiss()
                 }
-                SheetActionTile(Icons.Outlined.Album, stringResource(R.string.opt_album), Modifier.weight(1f)) {
+                SheetActionTile(AppIcons.Outlined.Album, stringResource(R.string.opt_album), Modifier.weight(1f)) {
                     onViewAlbum()
                     onDismiss()
                 }
-                SheetActionTile(Icons.Outlined.Image, stringResource(R.string.opt_artwork), Modifier.weight(1f)) {
+                SheetActionTile(AppIcons.Outlined.Image, stringResource(R.string.opt_artwork), Modifier.weight(1f)) {
                     onPickArtwork()
                     onDismiss()
                 }
@@ -221,14 +212,14 @@ fun SongOptionsBottomSheet(
                     .padding(horizontal = 12.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                SheetActionTile(Icons.Outlined.Alarm, timerLabel, Modifier.weight(1f), highlight = sleepTimerRemainingSec != null) {
+                SheetActionTile(AppIcons.Outlined.Alarm, timerLabel, Modifier.weight(1f), highlight = sleepTimerRemainingSec != null) {
                     showTimerDialog = true
                 }
                 SheetActionTile(Icons.Outlined.Notifications, stringResource(R.string.opt_ringtone), Modifier.weight(1f)) {
                     onSetRingtone()
                     onDismiss()
                 }
-                SheetActionTile(Icons.Outlined.MusicOff, stringResource(R.string.opt_hide), Modifier.weight(1f)) {
+                SheetActionTile(AppIcons.Outlined.MusicOff, stringResource(R.string.opt_hide), Modifier.weight(1f)) {
                     onHide()
                     onDismiss()
                 }
@@ -266,7 +257,7 @@ fun SongOptionsBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Speed,
+                    imageVector = AppIcons.Rounded.Speed,
                     contentDescription = stringResource(R.string.cd_speed_pitch),
                     tint = if (isSpeedCustom) SpeedGreen else TextPrimary,
                     modifier = Modifier.size(22.dp)
@@ -322,7 +313,7 @@ fun SongOptionsBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = if (instrumentalEnabled) Icons.Outlined.MusicNote else Icons.Outlined.MusicOff,
+                    imageVector = if (instrumentalEnabled) AppIcons.Outlined.MusicNote else AppIcons.Outlined.MusicOff,
                     contentDescription = "Instrumental",
                     tint = if (instrumentalEnabled) EqGold else SpeedGreen,
                     modifier = Modifier.size(22.dp)
@@ -390,7 +381,7 @@ fun SongOptionsBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = if (vocalsEnabled) Icons.Rounded.Mic else Icons.Outlined.MicNone,
+                    imageVector = if (vocalsEnabled) AppIcons.Rounded.Mic else AppIcons.Outlined.MicNone,
                     contentDescription = "Vocals",
                     tint = if (vocalsEnabled) EqGold else SpeedGreen,
                     modifier = Modifier.size(22.dp)
@@ -455,7 +446,7 @@ fun SongOptionsBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = if (backgroundPlaybackEnabled) Icons.Outlined.MusicNote else Icons.Outlined.MusicOff,
+                    imageVector = if (backgroundPlaybackEnabled) AppIcons.Outlined.MusicNote else AppIcons.Outlined.MusicOff,
                     contentDescription = "Play in Background",
                     tint = if (backgroundPlaybackEnabled) EqGold else TextMuted,
                     modifier = Modifier.size(20.dp)
@@ -501,9 +492,9 @@ fun SongOptionsBottomSheet(
                 IconButton(onClick = onToggleMute) {
                     Icon(
                         imageVector = if (isMuted || appVolume <= 0.01f) {
-                            Icons.AutoMirrored.Rounded.VolumeOff
+                            AppIcons.AutoMirrored.Rounded.VolumeOff
                         } else {
-                            Icons.AutoMirrored.Rounded.VolumeUp
+                            AppIcons.AutoMirrored.Rounded.VolumeUp
                         },
                         contentDescription = stringResource(R.string.cd_mute),
                         tint = TextPrimary

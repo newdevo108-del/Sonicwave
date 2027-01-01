@@ -102,8 +102,8 @@ class MusicRepository(
         val deviceSongs = scanner.scanDeviceAudio()
         val finalSongs = if (deviceSongs.isNotEmpty()) {
             val stemDir = File(context.filesDir, "demo_tracks")
-            val vocalsStem = File(stemDir, "tu_hi_bata_vocals.mp3")
-            val instStem = File(stemDir, "tu_hi_bata_instrumental.mp3")
+            val vocalsStem = File(stemDir, "tu_hi_bata_vocals.m4a")
+            val instStem = File(stemDir, "tu_hi_bata_instrumental.m4a")
             val needsStems = deviceSongs.any { it.title.contains("tu hi bata", ignoreCase = true) }
             if (needsStems && (!vocalsStem.exists() || !instStem.exists())) {
                 demoSynthesizer.ensureDemoTracks()

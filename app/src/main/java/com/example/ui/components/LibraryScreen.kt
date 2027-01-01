@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,29 +31,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
-import androidx.compose.material.icons.outlined.Album
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -159,7 +148,7 @@ fun LibraryScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.GraphicEq,
+                        imageVector = AppIcons.Rounded.GraphicEq,
                         contentDescription = null,
                         tint = EqGold,
                         modifier = Modifier.size(20.dp)
@@ -182,7 +171,7 @@ fun LibraryScreen(
             if (uiState.hiddenCount > 0) {
                 IconButton(onClick = onUnhideAll) {
                     Icon(
-                        imageVector = Icons.Rounded.Visibility,
+                        imageVector = AppIcons.Rounded.Visibility,
                         contentDescription = "Restore hidden tracks",
                         tint = TextSecondary
                     )
@@ -203,7 +192,7 @@ fun LibraryScreen(
                 modifier = Modifier.testTag("library_eq_button")
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Equalizer,
+                    imageVector = AppIcons.Rounded.Equalizer,
                     contentDescription = "Open equalizer",
                     tint = EqGold
                 )
@@ -381,7 +370,7 @@ private fun SongListContent(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.Pause,
+                                imageVector = if (isPlaying) AppIcons.Rounded.GraphicEq else AppIcons.Rounded.Pause,
                                 contentDescription = null,
                                 tint = EqGold,
                                 modifier = Modifier.size(22.dp)
@@ -524,7 +513,7 @@ private fun PlaylistsContent(
                         .background(CharcoalElevated),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.AutoMirrored.Rounded.PlaylistPlay, contentDescription = null, tint = TextPrimary)
+                    Icon(AppIcons.AutoMirrored.Rounded.PlaylistPlay, contentDescription = null, tint = TextPrimary)
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -532,7 +521,7 @@ private fun PlaylistsContent(
                     Text("${pl.songIds.size} songs", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                 }
                 IconButton(onClick = { onDeletePlaylist(pl.id) }) {
-                    Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete playlist", tint = TextMuted)
+                    Icon(AppIcons.Rounded.DeleteOutline, contentDescription = "Delete playlist", tint = TextMuted)
                 }
             }
         }
@@ -564,7 +553,7 @@ private fun FoldersContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Folder,
+                    imageVector = AppIcons.Rounded.Folder,
                     contentDescription = null,
                     tint = EqGold,
                     modifier = Modifier.size(34.dp)
@@ -737,7 +726,7 @@ private fun EmptyStateBox(message: String) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
-                imageVector = Icons.Rounded.MusicNote,
+                imageVector = AppIcons.Rounded.MusicNote,
                 contentDescription = null,
                 tint = TextMuted,
                 modifier = Modifier.size(48.dp)
@@ -806,7 +795,7 @@ fun MiniPlayerBar(
                     modifier = Modifier.testTag("mini_play_pause_button")
                 ) {
                     Icon(
-                        imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        imageVector = if (isPlaying) AppIcons.Rounded.Pause else Icons.Rounded.PlayArrow,
                         contentDescription = stringResource(com.example.R.string.cd_play_pause),
                         tint = EqGold,
                         modifier = Modifier.size(28.dp)
@@ -817,7 +806,7 @@ fun MiniPlayerBar(
                     modifier = Modifier.testTag("mini_next_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.SkipNext,
+                        imageVector = AppIcons.Rounded.SkipNext,
                         contentDescription = stringResource(com.example.R.string.cd_next),
                         tint = TextPrimary,
                         modifier = Modifier.size(26.dp)
@@ -849,10 +838,10 @@ private fun LibraryBottomBar(
             LibraryTab.entries.forEach { tab ->
                 val selected = tab == selectedTab
                 val icon = when (tab) {
-                    LibraryTab.SONGS -> if (selected) Icons.Rounded.MusicNote else Icons.Outlined.MusicNote
-                    LibraryTab.PLAYLISTS -> Icons.AutoMirrored.Rounded.PlaylistPlay
-                    LibraryTab.FOLDERS -> if (selected) Icons.Rounded.Folder else Icons.Outlined.Folder
-                    LibraryTab.ALBUMS -> if (selected) Icons.Rounded.Album else Icons.Outlined.Album
+                    LibraryTab.SONGS -> if (selected) AppIcons.Rounded.MusicNote else AppIcons.Outlined.MusicNote
+                    LibraryTab.PLAYLISTS -> AppIcons.AutoMirrored.Rounded.PlaylistPlay
+                    LibraryTab.FOLDERS -> if (selected) AppIcons.Rounded.Folder else AppIcons.Outlined.Folder
+                    LibraryTab.ALBUMS -> if (selected) AppIcons.Rounded.Album else AppIcons.Outlined.Album
                     LibraryTab.ARTISTS -> if (selected) Icons.Rounded.Person else Icons.Outlined.Person
                     LibraryTab.SEARCH -> if (selected) Icons.Rounded.Search else Icons.Outlined.Search
                 }

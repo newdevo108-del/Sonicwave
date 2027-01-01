@@ -94,9 +94,9 @@ class DemoAudioSynthesizer(private val context: Context) {
     suspend fun ensureDemoTracks(): List<Song> = withContext(Dispatchers.IO) {
         val dir = File(context.filesDir, "demo_tracks").apply { mkdirs() }
         val activeNames = specs.map { it.fileName }.toMutableSet()
-        val stemFullName = "tu_hi_bata_full.mp3"
-        val stemVocalsName = "tu_hi_bata_vocals.mp3"
-        val stemInstName = "tu_hi_bata_instrumental.mp3"
+        val stemFullName = "tu_hi_bata_full.m4a"
+        val stemVocalsName = "tu_hi_bata_vocals.m4a"
+        val stemInstName = "tu_hi_bata_instrumental.m4a"
         activeNames.add(stemFullName)
         activeNames.add(stemVocalsName)
         activeNames.add(stemInstName)

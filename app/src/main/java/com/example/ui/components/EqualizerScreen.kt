@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,8 +26,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -152,7 +152,7 @@ fun EqualizerScreen(
             )
             IconButton(onClick = { selectedTab = if (selectedTab == 0) 1 else 0 }) {
                 Icon(
-                    imageVector = Icons.Rounded.Equalizer,
+                    imageVector = AppIcons.Rounded.Equalizer,
                     contentDescription = null,
                     tint = TextPrimary
                 )
@@ -410,7 +410,7 @@ private fun EqTabContent(
                     modifier = Modifier.testTag("eq_save_preset_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Save,
+                        imageVector = AppIcons.Outlined.Save,
                         contentDescription = stringResource(R.string.cd_save_preset),
                         tint = TextPrimary,
                         modifier = Modifier.size(20.dp)

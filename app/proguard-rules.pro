@@ -10,5 +10,8 @@
 -keep class com.example.audio.** { *; }
 -keep class com.example.data.** { *; }
 
-# Keep Coil
+# Keep Coil & optional OkHttp warnings
 -dontwarn coil.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-keep class com.example.ui.theme.AppIcons** { *; }
