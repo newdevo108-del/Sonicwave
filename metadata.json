@@ -1,0 +1,6 @@
+{
+  "name": "SonicWave",
+  "description": "Offline-first audiophile music player with 10-band equalizer, bass boost, virtualizer, reverb, amplifier, balance knobs, and speed/pitch control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
